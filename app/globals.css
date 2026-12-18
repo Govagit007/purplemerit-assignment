@@ -1,26 +1,339 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* Design tokens taken from the Figma file (view-only: values read from copied CSS and screenshots of a 1440px frame). */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-auth: var(--font-geist), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-manrope: var(--font-manrope-face), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Landing */
+  --color-page: #fafafa;
+  --color-header: #f5f5f5;
+  --color-placeholder: #d9d9d9;
+  --color-logo: #bfbfbf;
+  --color-ink: #333333;
+  --color-ink-strong: #1e1e1e;
+  --color-muted: #737373;
+  --color-subtle: #8c8c8c;
+  --color-line: #b3b3b3;
+  --color-btn-dark: #4d4d4d;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Auth + onboarding */
+  --color-heading: #353241;
+  --color-body: #5f5f69;
+  --color-hint: #6c6c77;
+  --color-ink-900: #18171d;
+  --color-ink-800: #27272a;
+  --color-ink-700: #3f3f46;
+  --color-field: #e2e0e6;
+  --color-field-hover: #d4d4d8;
+  --color-field-placeholder: #6c6c77;
+  --color-divider: #f0eeeb;
+  --color-chip: #f1f0ec;
+  --color-social: #fafaf8;
+  --color-disabled: #e5e5e8;
+  --color-disabled-ink: #a6a6ad;
+  --color-accent: #592eff;
+  --color-accent-hover: #4c22ea;
+  --color-muted-btn: #8a8a94;
+  --color-danger: #db332e;
+  --color-danger-ring: #e5484d;
+  --color-avatar: #d9d9d9;
+
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.08);
+  --shadow-modal: 0 2px 6px rgb(0 0 0 / 0.04), 0 32px 72px -16px rgb(0 0 0 / 0.28);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* backwards, not both: a transform left on after the animation would trap position:fixed children. */
+  --animate-step-in: step-in 380ms var(--ease-out-soft) backwards;
+  --animate-fade-in: fade-in 220ms ease-out both;
+  --animate-backdrop-in: backdrop-in 450ms var(--ease-out-soft) backwards;
+  --animate-message-in: message-in 220ms var(--ease-out-soft) both;
+
+  @keyframes step-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
   }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes backdrop-in {
+    from {
+      filter: blur(0);
+    }
+  }
+  @keyframes message-in {
+    from {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+  }
+  @keyframes pop-out {
+    to {
+      opacity: 0;
+      transform: translateY(6px) scale(0.98);
+    }
+  }
+  @keyframes fade-out {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes drawer-out {
+    to {
+      transform: translateX(100%);
+    }
+  }
+  @keyframes menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+  }
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+  }
+  @keyframes notify-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px) scale(0.97);
+    }
+  }
+
+  --animate-menu-in: menu-in 160ms var(--ease-out-soft) both;
+  --animate-toast-in: toast-in 380ms var(--ease-out-soft) both;
+  --animate-notify-in: notify-in 420ms var(--ease-out-soft) both;
+
+  /* Dashboard */
+  --color-rail: #f5f6f9;
+  --color-rail-line: #c0bebc; /* Figma: #f0eeeb under 20% black */
+  --color-surface: #f5f6f9;
+  --color-hairline: #e2e0e6;
+  --color-night: #18171d;
+  --color-success: #22a05b;
+  --color-success-soft: #e7f6ed;
+  --color-success-ink: #18884a;
+  --color-warn-soft: #fef3e2;
+  --color-warn-ink: #b45309;
+  --color-live: #e5484d;
+  --color-live-hover: #d63c41;
+  --color-live-soft: #fde8e8;
+  --color-stat: #7c3aed;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+/* Placeholder brand mark from the design (checkerboard circle). */
+.checker {
+  background: repeating-conic-gradient(#ebebeb 0% 25%, #f8f8f8 0% 50%) 50% / 10px 10px;
+}
+
+/* Native <dialog> modal: browser handles focus trap, Esc and inert background. */
+dialog.modal {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 2rem);
+  overflow: visible;
+}
+dialog.modal[open] {
+  animation: pop-in 300ms var(--ease-out-soft);
+}
+dialog.modal::backdrop {
+  background: rgb(255 255 255 / 0.17);
+  animation: fade-in 220ms ease-out;
+}
+dialog.modal[data-closing] {
+  animation: pop-out 180ms ease-in forwards;
+}
+dialog.modal[data-closing]::backdrop {
+  animation: fade-out 180ms ease-in forwards;
+}
+
+/* Pinned near the top like the design (160px on a 960px frame), so state changes grow it downward. */
+dialog.modal.top {
+  margin-top: clamp(1rem, 16.67dvh, 160px);
+}
+
+/*
+ * Everything clickable shows the hand cursor (Tailwind v4 resets buttons to the default arrow).
+ * In the base layer, so a component's own cursor utility (e.g. the crop area's grab) still wins.
+ */
+@layer base {
+  button,
+  summary,
+  select,
+  [role="button"],
+  [role="tab"],
+  [role="switch"],
+  [role="radio"],
+  [role="checkbox"],
+  [role="menuitem"],
+  [role="option"],
+  input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"], [type="button"]),
+  label:has(> input:is([type="checkbox"], [type="radio"], [type="file"])),
+  label:has(input[type="checkbox"], input[type="radio"]) {
+    cursor: pointer;
+  }
+  :is(button, select, input, [role="option"], [role="radio"], [role="tab"]):is(:disabled, [aria-disabled="true"]),
+  label:has(input:disabled) {
+    cursor: not-allowed;
+  }
+  /* Loading buttons: a request is in flight, not "forbidden". */
+  [aria-busy="true"] {
+    cursor: progress;
+  }
+}
+
+/*
+ * Onboarding card: the design's offset (222px on its 960px frame, minus the wrapper's 40px padding)
+ * whenever the card fits below it; otherwise centred in the viewport. The second term is huge while
+ * there is room (so min() keeps the Figma offset) and turns negative when there isn't (so the centred
+ * value wins).
+ */
+.pin-or-center {
+  --pin: clamp(0px, calc(23.125dvh - 40px), 182px);
+  margin-top: max(0px, min(var(--pin), max(calc((100dvh - var(--card-h, 0px)) / 2 - 40px), calc((100dvh - var(--card-h, 0px) - var(--pin) - 80px) * 1000))));
+}
+
+/*
+ * Crop square: full card width on tall screens (as designed); on short ones it shrinks so the
+ * slider and buttons stay on screen. 316px is the dialog's other content, padding and bottom margin.
+ */
+.crop-fit {
+  max-width: max(180px, calc(100dvh - clamp(1rem, 16.67dvh, 160px) - 316px));
+}
+
+/* Dashboard dialogs dim the page instead of frosting it. */
+dialog.modal.dim::backdrop {
+  background: rgb(0 0 0 / 0.41);
+  backdrop-filter: none;
+}
+
+/* Tall dashboard dialogs sit 60px from the top on the 1024px frame. */
+dialog.modal.high {
+  margin-top: clamp(1rem, 5.86dvh, 60px);
+}
+
+/* Side panel: a native dialog pinned to the right edge. */
+dialog.modal.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  /* % of the viewport without the scrollbar; 100vw would slide under it. */
+  width: min(500px, 100%);
+  max-width: 100%;
+  border-radius: 16px 0 0 16px;
+  box-shadow: -8px 0 32px rgb(0 0 0 / 0.16);
+}
+/* The side panel dims the page less than centred dialogs do. */
+dialog.modal.drawer.dim::backdrop {
+  background: rgb(0 0 0 / 0.2);
+}
+dialog.modal.drawer[open] {
+  animation: drawer-in 380ms var(--ease-out-soft);
+}
+dialog.modal.drawer[data-closing] {
+  animation: drawer-out 180ms ease-in forwards;
+}
+
+/* Scrollbar of the website preview, drawn as in the design (9px grey track, darker thumb). */
+.site-scroll::-webkit-scrollbar {
+  width: 9px;
+}
+.site-scroll::-webkit-scrollbar-track {
+  border-radius: 100px;
+  background: #d9d9d9;
+}
+.site-scroll::-webkit-scrollbar-thumb {
+  border: 1px solid #d9d9d9;
+  border-radius: 100px;
+  background: #8a8a94;
+}
+
+/* Zoom slider in the crop dialog. */
+.range {
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-field);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: var(--color-avatar);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+  transition:
+    transform 150ms ease-out,
+    background-color 150ms ease-out;
+}
+.range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-field);
+}
+.range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 9999px;
+  background: var(--color-avatar);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+.range:hover::-webkit-slider-thumb,
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+.range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgb(24 24 27 / 0.15);
+}
+.range:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 4px rgb(24 24 27 / 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  dialog.modal::backdrop {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
 }
