@@ -33,7 +33,7 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
 
   return (
     <nav aria-label="Dashboard" className="flex h-full flex-col gap-5 pt-[25px] pr-5 pb-[25px] pl-[21px] font-auth">
-      <GuardedLink href="/home" onClick={onNavigate} className={cn("flex items-center gap-2 self-start rounded-md", focusRing)}>
+      <GuardedLink href="/bookings" onClick={onNavigate} className={cn("flex items-center gap-2 self-start rounded-md", focusRing)}>
         <span aria-hidden className="size-6 rounded-md bg-ink-900" />
         <span className="text-base leading-6 font-semibold text-heading">Creators.app</span>
       </GuardedLink>

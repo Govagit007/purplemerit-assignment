@@ -13,12 +13,12 @@ type Post = { id: string; day: number; time: string; title: string; kind: "Reel"
 // Oct 5–11, 2026 (the demo week).
 const WEEK = ["Mon 5", "Tue 6", "Wed 7", "Thu 8", "Fri 9", "Sat 10", "Sun 11"];
 const POSTS: Post[] = [
-  { id: "a", day: 0, time: "7:00 PM", title: "5-minute evening wind-down", kind: "Reel", img: "/site-preview/hero.jpg", access: "Public" },
-  { id: "b", day: 1, time: "8:30 AM", title: "What I eat before a morning flow", kind: "Post", img: "/site-preview/flatlay.jpg", access: "Public" },
-  { id: "c", day: 2, time: "6:00 PM", title: "Members-only: hip opener series, part 2", kind: "Reel", img: "/site-preview/avatar.jpg", access: "Members" },
-  { id: "d", day: 3, time: "9:00 AM", title: "Q&A box — ask me anything", kind: "Story", img: "/site-preview/avatar.jpg", access: "Public" },
+  { id: "a", day: 0, time: "7:00 PM", title: "5-minute evening wind-down", kind: "Reel", img: "/site-preview/feed/pier.jpg", access: "Public" },
+  { id: "b", day: 1, time: "8:30 AM", title: "What I eat before a morning flow", kind: "Post", img: "/site-preview/feed/berries.jpg", access: "Public" },
+  { id: "c", day: 2, time: "6:00 PM", title: "Members-only: hip opener series, part 2", kind: "Reel", img: "/site-preview/feed/golden.jpg", access: "Members" },
+  { id: "d", day: 3, time: "9:00 AM", title: "Q&A box — ask me anything", kind: "Story", img: "/site-preview/feed/book.jpg", access: "Public" },
   { id: "e", day: 4, time: "7:30 PM", title: "Live: slow morning routine", kind: "Live", img: "/site-preview/hero.jpg", access: "Members" },
-  { id: "f", day: 6, time: "10:00 AM", title: "Sunday market haul", kind: "Post", img: "/site-preview/flatlay.jpg", access: "Public" },
+  { id: "f", day: 6, time: "10:00 AM", title: "Sunday market haul", kind: "Post", img: "/site-preview/feed/grapes.jpg", access: "Public" },
 ];
 const KIND: Record<Post["kind"], string> = { Reel: "bg-[#f1ecff] text-stat", Post: "bg-surface text-heading", Story: "bg-[#fff4e5] text-[#b06810]", Live: "bg-[#ffebeb] text-[#be2828]" };
 

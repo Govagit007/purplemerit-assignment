@@ -1,20 +1,29 @@
+import Image from "next/image";
 import Link from "next/link";
 
-const NAV_ITEMS = ["Nav 1", "Nav 2", "Nav 3", "Nav 4"];
+const NAV_ITEMS = [
+  { label: "Product", href: "#product" },
+  { label: "Example site", href: "/aanya" },
+  { label: "Book a call", href: "/aanya/book" },
+  { label: "Start free", href: "/signin" },
+];
 
-/** The dummy landing page. Also rendered blurred behind the sign-in and onboarding cards. */
+/** The marketing landing page. Also rendered blurred behind the sign-in and onboarding cards. */
 export function LandingPage() {
   return (
     <>
       <header className="bg-header leading-[normal]">
         <div className="flex items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="Creators.app home" className="h-6 w-[110px] shrink-0 bg-logo" />
+          <Link href="/" aria-label="Creators.app home" className="flex h-6 min-w-[110px] shrink-0 items-center gap-2">
+            <span aria-hidden className="size-6 rounded-md bg-ink-900" />
+            <span className="text-base leading-6 font-semibold text-ink">Creators.app</span>
+          </Link>
 
           <nav aria-label="Main" className="hidden gap-8 bg-white text-[14px] text-muted lg:flex">
-            {NAV_ITEMS.map((item) => (
-              <a key={item} href="#" className="transition-colors hover:text-ink">
-                {item}
-              </a>
+            {NAV_ITEMS.map(({ label, href }) => (
+              <Link key={label} href={href} className="transition-colors hover:text-ink">
+                {label}
+              </Link>
             ))}
           </nav>
 
@@ -33,15 +42,15 @@ export function LandingPage() {
       </header>
 
       <main className="flex min-h-[1331px] flex-1 flex-col items-center gap-5 px-6 py-24 text-center leading-[normal]">
-        <p className="text-[12px] tracking-[0.1em] text-subtle uppercase">Placeholder eyebrow text</p>
+        <p className="text-[12px] tracking-[0.1em] text-subtle uppercase">The link-in-bio that pays you</p>
 
         <h1 className="w-[760px] max-w-full text-[32px] leading-[normal] font-bold text-ink sm:text-[48px]">
-          Lo-Fi Dummy Headline Goes Here
+          Turn your audience into income
         </h1>
 
         <p className="w-[560px] max-w-full text-[18px] leading-[normal] text-muted">
-          Placeholder supporting copy for the dummy landing page. This text stands in for real messaging until
-          content is finalized.
+          One link for your website, paid 1:1 calls, memberships and brand deals — with an AI agent that answers DMs
+          and books you while you create.
         </p>
 
         <div className="flex gap-3 text-[14px] leading-[normal]">
@@ -51,16 +60,25 @@ export function LandingPage() {
           >
             Get Started
           </Link>
-          <a
-            href="#"
+          <Link
+            href="/aanya"
             className="rounded-[4px] border border-line bg-white px-6 py-3 text-btn-dark transition-colors hover:bg-page"
           >
-            Learn More
-          </a>
+            See an example
+          </Link>
         </div>
 
-        <div className="flex aspect-[1000/460] shrink-0 w-full max-w-[1000px] items-center justify-center bg-placeholder text-[14px] text-subtle">
-          IMAGE PLACEHOLDER
+        <div
+          id="product"
+          className="relative aspect-[1000/460] w-full max-w-[1000px] shrink-0 scroll-mt-6 overflow-hidden bg-placeholder"
+        >
+          <Image
+            src="/landing/dashboard.png"
+            alt="The Creators.app bookings dashboard: call requests from fans awaiting a response, booking stats and the next call"
+            fill
+            sizes="(min-width: 1048px) 1000px, 100vw"
+            className="object-cover object-top"
+          />
         </div>
       </main>
     </>

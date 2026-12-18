@@ -98,7 +98,7 @@ export function HomeOverview() {
               Your best post this week
             </CardTitle>
             <div className="mt-4 flex flex-col gap-4 sm:flex-row">
-              <Image src="/site-preview/flatlay.jpg" alt="" width={160} height={120} className="h-[120px] w-full rounded-xl object-cover sm:w-[160px]" />
+              <Image src="/site-preview/feed/grapes.jpg" alt="" width={160} height={120} className="h-[120px] w-full rounded-xl object-cover sm:w-[160px]" />
               <div className="min-w-0 flex-1">
                 <p className="text-sm font-semibold text-ink-900">Sunday market haul + what’s in my studio bag this week</p>
                 <p className="mt-1 text-[13px] text-body">Posted Sunday · Public</p>

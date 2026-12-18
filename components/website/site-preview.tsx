@@ -185,9 +185,9 @@ function ProfileColumn({ name, avatarUrl, bookHref }: { name: string; avatarUrl:
       <div className="flex h-[144px] flex-col gap-[18px] overflow-hidden rounded-2xl bg-chip p-3">
         <span className="h-6 text-[18px] font-semibold">Highlights</span>
         <div className="flex gap-2">
-          {["Yoga", "Recipes", "Studio", "Q&A", "Travel", "Tips"].map((label) => (
+          {HIGHLIGHTS.map(([label, src]) => (
             <span key={label} className="flex w-[60px] shrink-0 flex-col gap-1.5">
-              <Image src="/site-preview/highlight.png" alt="" width={60} height={60} unoptimized className="rounded-xl" />
+              <Image src={src} alt="" width={60} height={60} sizes="60px" className="size-[60px] rounded-xl object-cover" />
               <span className="text-center text-[10px] font-medium text-body">{label}</span>
             </span>
           ))}
@@ -196,6 +196,15 @@ function ProfileColumn({ name, avatarUrl, bookHref }: { name: string; avatarUrl:
     </div>
   );
 }
+
+const HIGHLIGHTS = [
+  ["Yoga", "/site-preview/hero.jpg"],
+  ["Recipes", "/site-preview/feed/berries.jpg"],
+  ["Studio", "/site-preview/feed/studio.jpg"],
+  ["Q&A", "/site-preview/feed/book.jpg"],
+  ["Travel", "/site-preview/feed/travel.jpg"],
+  ["Tips", "/site-preview/feed/coffee.jpg"],
+] as const;
 
 const Rule = () => <span className="h-px bg-divider" />;
 
@@ -222,7 +231,7 @@ function Feed() {
         loose
         caption="Sunday market haul + what’s in my studio bag this week"
       >
-        <Grid big="w-[319px]" cells={4} more={3} />
+        <Grid big="w-[319px]" cells={4} more={3} photos={["grapes", "berries", "coffee", "book", "mug"]} />
       </Post>
       <Rule />
       <Post meta="2h ago">
@@ -233,19 +242,21 @@ function Feed() {
         <span className="mt-[9px] text-[13px] font-semibold text-ink-900">see more</span>
       </Post>
       <Rule />
-      <Post meta="5h ago" caption="Studio shoot">
-        <Grid big="w-[319px]" cells={2} />
+      <Post meta="5h ago" caption="First shoot in the new studio">
+        <Grid big="w-[319px]" cells={2} photos={["golden", "flowers", "blossom"]} />
       </Post>
       <Rule />
-      <Post meta="18h ago" caption="Quick tip: reset your breath before a hard set">
-        <div className="relative mx-auto flex h-[440px] w-[248px] items-center justify-center rounded-2xl bg-[#242429]">
+      <Post meta="18h ago" caption="Quick tip: a 2-minute breath reset before class">
+        <div className="relative mx-auto flex h-[440px] w-[248px] items-center justify-center overflow-hidden rounded-2xl bg-[#242429]">
+          <Image src="/site-preview/feed/pier.jpg" alt="" fill sizes="248px" className="object-cover" />
+          <span className="absolute inset-0 bg-black/25" />
           <PlayButton />
           <Duration className="right-[13px] bottom-3">0:48</Duration>
         </div>
       </Post>
       <Rule />
       <Post meta="20h ago" badge={<Badge className="bg-[#e6ecff] text-[#3753ca]">New Post</Badge>}>
-        <p className="leading-5 font-medium">“Zone 2 cardio this week — who’s in?”</p>
+        <p className="leading-5 font-medium">“30-day mobility challenge starts Monday — who’s in?”</p>
       </Post>
       <Rule />
       <Post
@@ -259,9 +270,8 @@ function Feed() {
         caption="Full studio walkthrough + gear list (members bonus cut)"
       >
         <div className="relative h-[309px] overflow-hidden rounded-2xl bg-[#242429]">
-          <Icon src="video-camera.svg" size={30} className="absolute top-[140px] left-[260px]" />
+          <Image src="/site-preview/feed/studio.jpg" alt="" fill sizes="550px" className="object-cover" />
           <span className="absolute inset-0 bg-black/42" />
-          <Image src="/site-preview/bokeh.svg" alt="" fill unoptimized />
           <Icon src="lock.svg" size={24} className="absolute top-[115px] left-[263px]" />
           <Unlock className="absolute top-[151px] left-[217px]" />
           <Duration className="top-4 left-4">16:9</Duration>
@@ -269,10 +279,10 @@ function Feed() {
         </div>
       </Post>
       <Rule />
-      <Post meta="2d ago" caption="Which workout style should I cover next week?">
+      <Post meta="2d ago" caption="Which class should I film next week?">
         <div className="flex flex-col gap-2.5 text-sm font-medium">
-          <PollOption label="HIIT" percent={62} fill={360} />
-          <PollOption label="Yoga Flow" percent={38} fill={220} />
+          <PollOption label="Morning Flow" percent={62} fill={360} />
+          <PollOption label="Yin & Restore" percent={38} fill={220} />
         </div>
       </Post>
       <Rule />
@@ -281,7 +291,7 @@ function Feed() {
         badge={<Badge className="bg-[#fcf2e0] text-[#8a5b0a]">Members</Badge>}
         caption="Behind the scenes prepping for next month’s workshop"
       >
-        <Grid big="w-[319px]" cells={4} locked />
+        <Grid big="w-[319px]" cells={4} locked photos={["workshop", "bloom", "field", "wheat", "meadow"]} />
       </Post>
       <Rule />
       <Post meta="4d ago" caption="Voice note: staying consistent when motivation dips">
@@ -298,7 +308,7 @@ function Feed() {
         </div>
       </Post>
       <Rule />
-      <Post meta="6d ago" caption="Morning routine flatlay">
+      <Post meta="6d ago" caption="Slow mornings: coffee before the mat">
         <Image
           src="/site-preview/flatlay.jpg"
           alt=""
@@ -341,15 +351,15 @@ function Badge({ className, children }: { className: string; children: ReactNode
 }
 
 /** Media grid: a large tile and 2 or 4 smaller ones, with an optional "+N" tile or members-only lock. */
-function Grid({ big, cells, more, locked }: { big: string; cells: 2 | 4; more?: number; locked?: boolean }) {
+function Grid({ big, cells, more, locked, photos }: { big: string; cells: 2 | 4; more?: number; locked?: boolean; photos: string[] }) {
   return (
     <div className="flex h-[340px] gap-[3px] overflow-hidden rounded-2xl">
-      <Tile className={big} icon={24} locked={locked}>
+      <Tile className={big} src={photos[0]} locked={locked}>
         {locked && <Unlock lock className="absolute" />}
       </Tile>
       <div className={cn("grid flex-1 gap-[3px]", cells === 4 ? "grid-cols-2 grid-rows-2" : "grid-rows-2")}>
         {Array.from({ length: cells }, (_, i) => (
-          <Tile key={i} icon={cells === 4 ? 20 : 24} locked={locked}>
+          <Tile key={i} src={photos[i + 1]} locked={locked}>
             {more && i === cells - 1 && (
               <span className="absolute inset-0 flex items-center justify-center bg-black/60 text-2xl font-semibold text-white">
                 +{more}
@@ -362,10 +372,10 @@ function Grid({ big, cells, more, locked }: { big: string; cells: 2 | 4; more?: 
   );
 }
 
-function Tile({ className, icon, locked, children }: { className?: string; icon: number; locked?: boolean; children?: ReactNode }) {
+function Tile({ className, src, locked, children }: { className?: string; src: string; locked?: boolean; children?: ReactNode }) {
   return (
     <div className={cn("relative flex items-center justify-center bg-[#d0cecb]", className)}>
-      <Icon src="image.svg" size={icon} />
+      <Image src={`/site-preview/feed/${src}.jpg`} alt="" fill sizes="320px" className={cn("object-cover", locked && "blur-[6px]")} />
       {locked && <span className="absolute inset-0 bg-black/42" />}
       {children}
     </div>
@@ -423,7 +433,7 @@ function SideColumn() {
           <p className="text-[20px] leading-[25.5px] font-semibold whitespace-pre-line">
             {"Live Q&A: Building a\nSlow Morning Routine"}
           </p>
-          <p className="mt-[15px] text-[13px] text-white/75">Sun, Aug 24 · 7:00 PM</p>
+          <p className="mt-[15px] text-[13px] text-white/75">Sun, Oct 11 · 7:00 PM</p>
           <Cta className="mt-2.5 flex w-fit rounded-[10px] bg-white px-4 py-[9px] text-[13px] font-semibold text-heading">
             Set Reminder
           </Cta>
@@ -466,7 +476,7 @@ function Footer({ name, username }: { name: string; username: string }) {
     <footer className="mt-[82px] h-[172px] border-t border-field px-20 pt-8">
       <div className="flex h-8 items-center text-sm font-semibold">
         <Icon src="lightning.svg" size={16} />
-        <span className="ml-2 text-body">Powered by Creator-O</span>
+        <span className="ml-2 text-body">Powered by Creators.app</span>
         <span className="ml-auto flex gap-3">
           <Icon src="instagram.svg" size={20} />
           <Icon src="youtube.svg" size={20} />

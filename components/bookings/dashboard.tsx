@@ -38,7 +38,13 @@ import { NextCallCard, useJoinCall } from "@/components/dashboard/calls";
 import { CallDrawer } from "./call-drawer";
 import { DeclineDialog, type DeclineDetails } from "./decline-dialog";
 
-const STATS = ["Total live streams", "Total video calls", "Total audio calls", "Total bookings"];
+// All-time totals; bookings is the sum of the three call types, and so is its weekly change.
+const STATS = [
+  { label: "Total live streams", value: "18", change: "+2" },
+  { label: "Total video calls", value: "146", change: "+9" },
+  { label: "Total audio calls", value: "231", change: "+14" },
+  { label: "Total bookings", value: "395", change: "+25" },
+];
 const WEEK = 7 * 24 * 60 * 60_000;
 const COLLAPSE_MS = 300;
 
@@ -114,7 +120,7 @@ export function BookingsDashboard({ state, now }: { state: BookingsState; now: n
 
       {/* The design's stat row is 1093px wide, 7px short of the content column. */}
       <ul className="mt-8 grid grid-cols-2 gap-3 leading-[normal] sm:gap-6 xl:max-w-[1093px] xl:grid-cols-4">
-        {STATS.map((label) => (
+        {STATS.map(({ label, value, change }) => (
           <li key={label} className="flex flex-col gap-3 rounded-[7px] border border-[#ededed] px-2.5 pt-2.5 pb-2.5 sm:h-[134px] sm:gap-5 sm:pb-0">
             <div className="flex min-h-16 gap-[5px] rounded-[4px] bg-[#f5f5f5] p-1.5 sm:h-16">
               <span className="flex size-[19px] shrink-0 items-center justify-center rounded-[4px] bg-[#e5deeb]">
@@ -122,7 +128,7 @@ export function BookingsDashboard({ state, now }: { state: BookingsState; now: n
               </span>
               <div className="flex flex-col gap-[3px]">
                 <p className="text-[13px] leading-[17px] text-[#757575] sm:text-[15px] sm:leading-[21px]">{label}</p>
-                <p className="text-lg leading-5 font-semibold text-black tabular-nums">1,000</p>
+                <p className="text-lg leading-5 font-semibold text-black tabular-nums">{value}</p>
               </div>
             </div>
             <p className="flex min-h-[22px] items-center gap-1 text-[13px] leading-[18px] text-[#757575] sm:text-base sm:leading-[22.4px]">
@@ -130,7 +136,7 @@ export function BookingsDashboard({ state, now }: { state: BookingsState; now: n
                 <TrendUpIcon className="size-[17px] text-[#339933]" />
               </span>
               <span>
-                <span className="text-[#339933]">+12</span> from last week
+                <span className="text-[#339933]">{change}</span> from last week
               </span>
             </p>
           </li>

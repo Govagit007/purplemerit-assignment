@@ -114,6 +114,12 @@ lib/
   can't be saved); the booking-link bar stays visible under the saved toast; the barter status line is set slightly
   tighter so it fits its card instead of overflowing it; the get-started label reads "1 step + 1 optional" (the
   frame's text has a typo).
+- **Real content instead of the design's filler:** the Figma uses stand-in content (the landing page's "Nav 1–4",
+  "Lo-Fi Dummy Headline" and image box, grey image tiles on the creator site, and "1,000 · +12" on every stat card).
+  These now show real Creators.app copy, a screenshot of the product, photos and believable numbers, in the same type
+  styles, sizes and positions as the frames. Photos are from Unsplash via picsum.photos (Unsplash License).
+- **Page loading:** each dashboard page shows a short skeleton (about 0.65 s) before it fades in. The sidebar logo
+  and "Back to dashboard" lead to Bookings, where onboarding also ends.
 - **Responsive:** the designs are desktop and 1440 matches them exactly; 1280 keeps the same layout, with the website preview a little narrower. Below that, the sidebar becomes a
   menu, and on phones the stat cards go 2×2, the next-call card moves above the requests, upcoming-call actions drop to
   their own line, long lines wrap instead of clipping, the side panel goes full-width and the website preview gets

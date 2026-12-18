@@ -46,9 +46,9 @@ const CITIES = [
   { label: "Hyderabad", value: 7 },
 ];
 const POSTS = [
-  { title: "Sunday market haul + studio bag", img: "/site-preview/flatlay.jpg", views: "8.4K", likes: "1,214", subs: 38, access: "Public" },
+  { title: "Sunday market haul + studio bag", img: "/site-preview/feed/grapes.jpg", views: "8.4K", likes: "1,214", subs: 38, access: "Public" },
   { title: "Live Q&A: Building a slow morning routine", img: "/site-preview/hero.jpg", views: "5.1K", likes: "902", subs: 61, access: "Members" },
-  { title: "Three things I wish I knew in year one", img: "/site-preview/avatar.jpg", views: "3.9K", likes: "644", subs: 22, access: "Public" },
+  { title: "Three things I wish I knew in year one", img: "/site-preview/feed/book.jpg", views: "3.9K", likes: "644", subs: 22, access: "Public" },
 ];
 
 export function Analytics() {

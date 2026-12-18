@@ -26,7 +26,7 @@ function OwnerBar() {
           Your site is live<span className="hidden text-body sm:inline"> · this is what visitors see</span>
         </span>
         <Link
-          href="/home"
+          href="/bookings"
           className="inline-flex h-[33px] items-center rounded-full bg-ink-900 px-3.5 font-semibold text-white transition-colors hover:bg-ink-800 focus-visible:ring-2 focus-visible:ring-ink-900/60 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           Back to dashboard

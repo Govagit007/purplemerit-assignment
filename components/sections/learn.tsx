@@ -11,12 +11,12 @@ import { Card, CardTitle, Progress, Tabs } from "./kit";
 
 type Topic = "all" | "grow" | "earn" | "brands";
 const COURSES = [
-  { id: "c1", topic: "earn", title: "Pricing your 1:1 calls", lessons: 6, mins: 24, done: 6, img: "/site-preview/flatlay.jpg", tag: "Completed" },
-  { id: "c2", topic: "brands", title: "Writing a media kit brands say yes to", lessons: 8, mins: 35, done: 3, img: "/site-preview/hero.jpg" },
-  { id: "c3", topic: "grow", title: "Turning followers into members", lessons: 10, mins: 48, done: 0, img: "/site-preview/avatar.jpg", tag: "Popular" },
-  { id: "c4", topic: "grow", title: "Reels that bring subscribers, not just views", lessons: 7, mins: 30, done: 0, img: "/site-preview/avatar.jpg", tag: "New" },
-  { id: "c5", topic: "earn", title: "Bundles & one-off unlocks", lessons: 5, mins: 19, done: 0, img: "/site-preview/flatlay.jpg" },
-  { id: "c6", topic: "brands", title: "Negotiating usage rights", lessons: 4, mins: 16, done: 0, img: "/site-preview/hero.jpg" },
+  { id: "c1", topic: "earn", title: "Pricing your 1:1 calls", lessons: 6, mins: 24, done: 6, img: "/site-preview/feed/cafe.jpg", tag: "Completed" },
+  { id: "c2", topic: "brands", title: "Writing a media kit brands say yes to", lessons: 8, mins: 35, done: 3, img: "/site-preview/feed/workshop.jpg" },
+  { id: "c3", topic: "grow", title: "Turning followers into members", lessons: 10, mins: 48, done: 0, img: "/site-preview/feed/golden.jpg", tag: "Popular" },
+  { id: "c4", topic: "grow", title: "Reels that bring subscribers, not just views", lessons: 7, mins: 30, done: 0, img: "/site-preview/feed/pier.jpg", tag: "New" },
+  { id: "c5", topic: "earn", title: "Bundles & one-off unlocks", lessons: 5, mins: 19, done: 0, img: "/site-preview/feed/berries.jpg" },
+  { id: "c6", topic: "brands", title: "Negotiating usage rights", lessons: 4, mins: 16, done: 0, img: "/site-preview/feed/studio.jpg" },
 ] as const;
 
 export function Learn() {

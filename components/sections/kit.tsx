@@ -42,7 +42,7 @@ export function Stat({ label, value, change, icon }: { label: string; value: str
 /** Segmented control (the Bookings "Brands / Fans" style). */
 export function Tabs<T extends string>({ value, options, onChange, label }: { value: T; options: readonly { value: T; label: string; count?: number }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="tablist" aria-label={label} className="inline-flex gap-1 rounded-xl border border-hairline bg-white p-1">
+    <div role="tablist" aria-label={label} className="inline-flex max-w-full gap-1 overflow-x-auto rounded-xl border border-hairline bg-white p-1 [scrollbar-width:none]">
       {options.map((o) => (
         <button
           key={o.value}
@@ -51,7 +51,7 @@ export function Tabs<T extends string>({ value, options, onChange, label }: { va
           aria-selected={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "flex h-8 items-center gap-1.5 rounded-lg px-3.5 text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ink-900/60",
+            "flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3.5 whitespace-nowrap text-[13px] font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ink-900/60",
             value === o.value ? "bg-ink-900 text-white" : "text-body hover:bg-surface hover:text-ink-900",
           )}
         >
