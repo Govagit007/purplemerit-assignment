@@ -151,11 +151,6 @@ body {
   color: var(--color-ink);
 }
 
-/* Placeholder brand mark from the design (checkerboard circle). */
-.checker {
-  background: repeating-conic-gradient(#ebebeb 0% 25%, #f8f8f8 0% 50%) 50% / 10px 10px;
-}
-
 /* Native <dialog> modal: browser handles focus trap, Esc and inert background. */
 dialog.modal {
   margin: auto;

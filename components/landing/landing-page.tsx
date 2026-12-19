@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Logo } from "@/components/ui/logo";
 
 const NAV_ITEMS = [
   { label: "Product", href: "#product" },
@@ -13,14 +14,15 @@ export function LandingPage() {
   return (
     <>
       <header className="bg-header leading-[normal]">
-        <div className="flex items-center justify-between px-6 py-4">
-          <Link href="/" aria-label="Creators.app home" className="flex h-6 min-w-[110px] shrink-0 items-center gap-2">
-            <span aria-hidden className="size-6 rounded-md bg-ink-900" />
-            <span className="text-base leading-6 font-semibold text-ink">Creators.app</span>
+        <div className="relative flex items-center justify-between gap-3 px-6 py-4">
+          <Link href="/" aria-label="PurpleMerit home" className="flex h-6 min-w-[110px] shrink-0 items-center">
+            <Logo />
           </Link>
 
-          {/* Padding cancelled by negative margin: the hover pill doesn't move the text from its Figma position. */}
-          <nav aria-label="Main" className="hidden gap-8 text-[14px] text-muted lg:flex">
+          {/* Padding cancelled by negative margin: the hover pill doesn't move the text from its Figma position.
+              From 1280px the tabs start where Figma puts them (x 416.67 at 1440): its space-between spacing,
+              worked out with the design's 110px logo and 250px tab widths, so longer real labels don't shift them. */}
+          <nav aria-label="Main" className="hidden gap-8 text-[14px] text-muted lg:flex xl:absolute xl:left-[calc(134px+(100%-874.67px)/2)]">
             {NAV_ITEMS.map(({ label, href }) => (
               <Link
                 key={label}
@@ -33,12 +35,13 @@ export function LandingPage() {
           </nav>
 
           <div className="flex items-center gap-6 text-[14px] lg:w-[466.67px] lg:justify-end">
-            <Link href="/signin" className="text-[#000100] transition-opacity hover:opacity-70">
+            {/* Phones: no room for both; "Join as a Creator" opens the same sign-in page. */}
+            <Link href="/signin" className="text-[#000100] transition-opacity hover:opacity-70 max-sm:hidden">
               Sign In
             </Link>
             <Link
               href="/signin"
-              className="rounded-[4px] bg-ink-strong px-4 py-2 text-white transition-opacity hover:opacity-90"
+              className="rounded-[4px] bg-ink-strong px-4 py-2 whitespace-nowrap text-white max-sm:px-3 transition-opacity hover:opacity-90 lg:w-[145px] lg:text-center"
             >
               Join as a Creator
             </Link>
@@ -49,13 +52,13 @@ export function LandingPage() {
       <main className="flex min-h-[1331px] flex-1 flex-col items-center gap-5 px-6 py-24 text-center leading-[normal]">
         <p className="text-[12px] tracking-[0.1em] text-subtle uppercase">The link-in-bio that pays you</p>
 
-        <h1 className="w-[760px] max-w-full text-[32px] leading-[normal] font-bold text-ink sm:text-[48px]">
+        <h1 className="w-[760px] max-w-full text-[32px] leading-[normal] font-bold text-ink sm:text-[48px] lg:leading-[58.09px]">
           Turn your audience
           <br />
           into income
         </h1>
 
-        <p className="w-[560px] max-w-full text-[18px] leading-[normal] text-muted">
+        <p className="w-[560px] max-w-full text-[18px] leading-[normal] text-muted lg:leading-[21.78px]">
           One link for your website, paid 1:1 calls, memberships and brand deals — with an AI agent that answers DMs
           and books you while you create.
         </p>

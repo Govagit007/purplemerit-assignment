@@ -137,6 +137,7 @@ function Site({ profile, bookHref }: { profile: Profile; bookHref?: string }) {
 }
 
 function ProfileColumn({ name, avatarUrl, bookHref }: { name: string; avatarUrl: string; bookHref?: string }) {
+  const Name = useContext(LiveSite) ? "h1" : "span";
   return (
     <div className="flex w-96 shrink-0 flex-col gap-[25px] py-5">
       <div className="relative h-[622px] overflow-hidden rounded-t-[24px] rounded-b-2xl bg-chip">
@@ -153,7 +154,8 @@ function ProfileColumn({ name, avatarUrl, bookHref }: { name: string; avatarUrl:
               className="size-[108px] rounded-full border-[3px] border-(--accent) bg-white object-cover"
             />
             <span className="flex items-center gap-1.5">
-              <span className="text-[22px] font-semibold">{name}</span>
+              {/* On the real public site the creator's name is the page heading; in the onboarding preview it isn't. */}
+              <Name className="text-[22px] font-semibold">{name}</Name>
               <Icon src="seal-check.svg" size={19} />
             </span>
           </div>

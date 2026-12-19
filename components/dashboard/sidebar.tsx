@@ -10,6 +10,7 @@ import { rememberedAccounts } from "@/lib/mock-api";
 import { ArrowLeftIcon, CalendarIcon, CheckIcon, GlobeIcon, PlusIcon, WalletIcon } from "@/components/ui/icons";
 import { GuardedLink } from "./guarded-link";
 import { NAV } from "./nav";
+import { Logo } from "@/components/ui/logo";
 
 export function initials(first: string, last: string) {
   return `${first.charAt(0)}${last.charAt(0)}`.toUpperCase();
@@ -42,9 +43,8 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
 
   return (
     <nav aria-label="Dashboard" className="flex h-full flex-col gap-5 pt-[25px] pr-5 pb-[25px] pl-[21px] font-auth">
-      <GuardedLink href="/bookings" onClick={onNavigate} className={cn("flex items-center gap-2 self-start rounded-md", focusRing)}>
-        <span aria-hidden className="size-6 rounded-md bg-ink-900" />
-        <span className="text-base leading-6 font-semibold text-heading">Creators.app</span>
+      <GuardedLink href="/bookings" onClick={onNavigate} aria-label="PurpleMerit, go to Bookings" className={cn("flex items-center self-start rounded-md", focusRing)}>
+        <Logo />
       </GuardedLink>
 
       <div className="flex flex-col gap-2">

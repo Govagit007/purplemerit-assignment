@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { ArrowLeftIcon } from "@/components/ui/icons";
+import { LogoMark } from "@/components/ui/logo";
 
 /** Shared copy for generic failures from the (mock) API. */
 export const NETWORK_ERROR = "Something went wrong. Check your connection and try again.";
@@ -10,7 +11,9 @@ export const NETWORK_ERROR = "Something went wrong. Check your connection and tr
 export function AuthIntro() {
   return (
     <div className="flex flex-col items-center text-center">
-      <div aria-hidden className="checker size-[72px] rounded-full" />
+      <div aria-hidden className="flex size-[72px] items-center justify-center rounded-full bg-[#1d0074]">
+        <LogoMark className="h-10" />
+      </div>
       <h1 className="mt-6 text-xl leading-7 font-semibold text-heading">Welcome to Creators.app</h1>
       <p className="mt-1 text-base text-body">Please sign in or sign up below.</p>
     </div>

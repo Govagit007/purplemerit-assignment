@@ -11,6 +11,7 @@ import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { Sidebar } from "./sidebar";
 import { ToastProvider } from "./toast";
 import { CallNotification } from "./calls";
+import { Logo } from "@/components/ui/logo";
 
 export function DashboardShell({ children }: { children: ReactNode }) {
   const flow = useGuardedFlow((s) => !!s.signedIn && !!s.profile, useFlow()?.signedOutTo ?? "/signin");
@@ -53,10 +54,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
 
         {/* Below lg the rail becomes a slide-over menu. */}
         <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-hairline bg-white/90 px-4 backdrop-blur lg:hidden">
-          <span className="flex items-center gap-2 text-[16px] font-semibold text-ink-900">
-            <span aria-hidden className="size-5 rounded-[5px] bg-ink-900" />
-            Creators.app
-          </span>
+          <Logo />
           <button
             type="button"
             aria-label="Open menu"

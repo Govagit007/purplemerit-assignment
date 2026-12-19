@@ -1,6 +1,11 @@
 import { FlowBackdrop } from "@/components/auth/flow-backdrop";
 import { LandingPage } from "@/components/landing/landing-page";
+import type { Metadata } from "next";
 import { ToastProvider } from "@/components/dashboard/toast";
+import { PRIVATE_ROBOTS } from "@/lib/site";
+
+// Sign-in and onboarding steps: useful to people, not to search results.
+export const metadata: Metadata = { robots: PRIVATE_ROBOTS };
 
 /**
  * Sign-in and onboarding sit on top of a blurred copy of the landing page, as in the design.
