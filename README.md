@@ -28,10 +28,13 @@ There is no real backend; `lib/mock-api.ts` simulates one with network latency.
 
 | Try                                   | Result                                      |
 | ------------------------------------- | ------------------------------------------- |
-| Email `aanya@example.com`             | Existing account → "Enter your password"    |
+| Email `aanya@example.com`             | Existing account → "Enter your password" (a toast shows the demo password) |
 | Any other valid email                 | New account → "Create a password"           |
+| Same email again after signing up     | Remembered (saved in this browser) → "Enter your password" |
 | Password `Creator@123`                | Logs in straight to Bookings (anything else: incorrect password) |
-| Verification code `123456`            | Verifies (anything else: code didn't match) |
+| Forgot password → Send Reset Link     | A "demo inbox" toast with **Open reset link** → set a new password → log in with it (links work once) |
+| Phone number → Continue               | A "demo SMS" toast shows the code `123456` (anything else: code didn't match) |
+| Account card in the sidebar → Log out | Back to sign-in with your email filled in |
 | Username `aanya`, `admin`, `maya`…    | "Username taken" with suggestions (checked when you leave the field) |
 | Photo over 5MB / not PNG or JPG       | File error under the avatar                 |
 | Save a photo while offline (DevTools → Network → Offline) | "Upload failed" dialog with retry |
@@ -54,7 +57,7 @@ that starts at **3:50 PM** that day and then ticks in real time, so Kabir's 4:00
 ```
 /                       landing
 /signin                 email  ─┬─ existing → /signin/password ─→ /bookings (existing accounts skip onboarding)
-                                │              └─ /signin/forgot → /signin/check-inbox ("Resend link" → /signin/forgot)
+                                │              └─ /signin/forgot → /signin/check-inbox → /signin/reset (from the demo inbox toast)
                                 ├─ new      → /signin/create-password → /onboarding/profile → /bookings
                                 └─ Google / Apple
 /signin/phone           mobile number → /signin/verify (OTP) → /onboarding/profile
@@ -120,6 +123,10 @@ lib/
   styles, sizes and positions as the frames. Photos are from Unsplash via picsum.photos (Unsplash License).
 - **Page loading:** each dashboard page shows a short skeleton (about 0.65 s) before it fades in. The sidebar logo
   and "Back to dashboard" lead to Bookings, where onboarding also ends.
+- **Phones (below 640px) get their own availability layout:** time slots are full-width rows with a visible
+  remove button (there is no hover on touch), "Add hours" opens a full-width From/To editor, Copy opens a bottom
+  sheet, and Save plus the booking link sit in a bar docked to the bottom. Desktop and tablet are unchanged
+  (pixel-compared before and after).
 - **Responsive:** the designs are desktop and 1440 matches them exactly; 1280 keeps the same layout, with the website preview a little narrower. Below that, the sidebar becomes a
   menu, and on phones the stat cards go 2×2, the next-call card moves above the requests, upcoming-call actions drop to
   their own line, long lines wrap instead of clipping, the side panel goes full-width and the website preview gets

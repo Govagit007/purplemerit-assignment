@@ -100,6 +100,11 @@
       transform: translateX(100%);
     }
   }
+  @keyframes sheet-in {
+    from {
+      transform: translateY(100%);
+    }
+  }
   @keyframes menu-in {
     from {
       opacity: 0;
@@ -120,6 +125,7 @@
   }
 
   --animate-menu-in: menu-in 160ms var(--ease-out-soft) both;
+  --animate-sheet-in: sheet-in 280ms var(--ease-out-soft) both;
   --animate-toast-in: toast-in 380ms var(--ease-out-soft) both;
   --animate-notify-in: notify-in 420ms var(--ease-out-soft) both;
 
@@ -201,6 +207,11 @@ dialog.modal.top {
   :is(button, select, input, [role="option"], [role="radio"], [role="tab"]):is(:disabled, [aria-disabled="true"]),
   label:has(input:disabled) {
     cursor: not-allowed;
+  }
+  /* Edge adds its own reveal/clear buttons to inputs; our password field has its own eye toggle. */
+  input::-ms-reveal,
+  input::-ms-clear {
+    display: none;
   }
   /* Loading buttons: a request is in flight, not "forbidden". */
   [aria-busy="true"] {

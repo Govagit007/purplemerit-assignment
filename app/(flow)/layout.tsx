@@ -1,5 +1,6 @@
 import { FlowBackdrop } from "@/components/auth/flow-backdrop";
 import { LandingPage } from "@/components/landing/landing-page";
+import { ToastProvider } from "@/components/dashboard/toast";
 
 /**
  * Sign-in and onboarding sit on top of a blurred copy of the landing page, as in the design.
@@ -12,7 +13,10 @@ export default function FlowLayout({ children }: { children: React.ReactNode }) 
         <LandingPage />
       </FlowBackdrop>
 
-      <div className="relative flex min-h-dvh items-center justify-center px-4 py-10">{children}</div>
+      {/* Lives in the layout, so a toast shown on one step stays up while the next step loads. */}
+      <ToastProvider>
+        <div className="relative flex min-h-dvh items-center justify-center px-4 py-10">{children}</div>
+      </ToastProvider>
     </>
   );
 }

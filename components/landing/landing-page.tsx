@@ -19,9 +19,14 @@ export function LandingPage() {
             <span className="text-base leading-6 font-semibold text-ink">Creators.app</span>
           </Link>
 
-          <nav aria-label="Main" className="hidden gap-8 bg-white text-[14px] text-muted lg:flex">
+          {/* Padding cancelled by negative margin: the hover pill doesn't move the text from its Figma position. */}
+          <nav aria-label="Main" className="hidden gap-8 text-[14px] text-muted lg:flex">
             {NAV_ITEMS.map(({ label, href }) => (
-              <Link key={label} href={href} className="transition-colors hover:text-ink">
+              <Link
+                key={label}
+                href={href}
+                className="-mx-3 -my-1.5 rounded-md px-3 py-1.5 transition-colors hover:bg-white hover:text-ink hover:shadow-[0_1px_2px_rgb(0_0_0/0.06)] focus-visible:ring-2 focus-visible:ring-ink/40 focus-visible:outline-none"
+              >
                 {label}
               </Link>
             ))}
@@ -45,7 +50,9 @@ export function LandingPage() {
         <p className="text-[12px] tracking-[0.1em] text-subtle uppercase">The link-in-bio that pays you</p>
 
         <h1 className="w-[760px] max-w-full text-[32px] leading-[normal] font-bold text-ink sm:text-[48px]">
-          Turn your audience into income
+          Turn your audience
+          <br />
+          into income
         </h1>
 
         <p className="w-[560px] max-w-full text-[18px] leading-[normal] text-muted">

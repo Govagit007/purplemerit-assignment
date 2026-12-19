@@ -1,9 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { usePathname } from "next/navigation";
+import { useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
 import { cn } from "@/lib/cn";
-import type { FlowState } from "@/lib/flow-store";
+import { updateFlow, type FlowState } from "@/lib/flow-store";
+import { useDismiss } from "@/lib/use-dismiss";
 import { GuardedLink } from "./guarded-link";
 import { NAV } from "./nav";
 
@@ -96,9 +98,9 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
         ))}
       </div>
 
-      <div className="flex h-[63px] shrink-0 items-center gap-3 rounded-xl border border-field bg-white px-2.5">
+      <AccountMenu email={flow.email}>
         <Avatar text={avatar} />
-        <span className="min-w-0 flex-1 font-manrope leading-[normal]">
+        <span className="min-w-0 flex-1 text-left font-manrope leading-[normal]">
           <span className="block h-6 truncate text-sm font-semibold text-heading">
             {firstName} {lastName}
           </span>
@@ -108,7 +110,59 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
           <Image src="/icons/ph/caret-up.svg" alt="" width={16} height={16} unoptimized />
           <Image src="/icons/ph/caret-down.svg" alt="" width={16} height={16} unoptimized />
         </span>
-      </div>
+      </AccountMenu>
     </nav>
+  );
+}
+
+/** The account card opens a small menu above it; Log out keeps the email, so signing back in starts at the password. */
+function AccountMenu({ email, children }: { email?: string; children: React.ReactNode }) {
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const button = useRef<HTMLButtonElement>(null);
+  useDismiss(root, open, () => {
+    setOpen(false);
+    button.current?.focus();
+  });
+
+  function logOut() {
+    router.push("/signin");
+    updateFlow({ signedIn: false, profile: undefined, phone: undefined, email });
+  }
+
+  return (
+    <div ref={root} className="relative shrink-0">
+      <button
+        ref={button}
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Account menu"
+        onClick={() => setOpen((o) => !o)}
+        className={cn(
+          "flex h-[63px] w-full items-center gap-3 rounded-xl border border-field bg-white px-2.5 transition-colors hover:border-field-hover aria-expanded:border-field-hover",
+          focusRing,
+        )}
+      >
+        {children}
+      </button>
+      {open && (
+        <div
+          role="menu"
+          className="absolute inset-x-0 bottom-full z-30 mb-1.5 origin-bottom animate-menu-in rounded-xl border border-hairline bg-white p-1.5 leading-[normal] shadow-[0_8px_24px_rgb(0_0_0/0.14)]"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            autoFocus
+            onClick={logOut}
+            className="flex h-[35px] w-full items-center rounded-lg px-2.5 text-[13px] font-medium text-[#d94848] transition-colors outline-none hover:bg-surface focus-visible:bg-surface"
+          >
+            Log out
+          </button>
+        </div>
+      )}
+    </div>
   );
 }

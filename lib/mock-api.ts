@@ -17,28 +17,81 @@ const delay = (ms = 650) => new Promise<void>((resolve) => setTimeout(resolve, m
 
 export type AccountKind = "existing" | "new";
 
+// Accounts live in localStorage so a sign-up is remembered across visits: next time, that email logs in.
+type Account = { password: string; profile: Profile | null };
+const ACCOUNTS_KEY = "creators-accounts";
+const RESETS_KEY = "creators-resets";
+const key = (email: string) => email.trim().toLowerCase();
+
+function readJson<T>(storageKey: string): Record<string, T> {
+  try {
+    return JSON.parse(localStorage.getItem(storageKey) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+function accounts(): Record<string, Account> {
+  return { [DEMO.existingEmail]: { password: DEMO.password, profile: DEMO.existingProfile }, ...readJson<Account>(ACCOUNTS_KEY) };
+}
+function saveAccount(email: string, patch: Partial<Account>) {
+  const all = readJson<Account>(ACCOUNTS_KEY);
+  const current = accounts()[key(email)] ?? { password: "", profile: null };
+  localStorage.setItem(ACCOUNTS_KEY, JSON.stringify({ ...all, [key(email)]: { ...current, ...patch } }));
+}
+
+/** True for the seeded demo account, whose password the sign-in screen shows as a hint. */
+export const isDemoAccount = (email: string) => key(email) === DEMO.existingEmail;
+
 export async function lookupAccount(email: string): Promise<AccountKind> {
   await delay();
-  return email.trim().toLowerCase() === DEMO.existingEmail ? "existing" : "new";
+  return accounts()[key(email)] ? "existing" : "new";
 }
 
-/** The existing account's saved profile, or null for a wrong email/password. */
-export async function signInWithPassword(email: string, password: string): Promise<Profile | null> {
+/** null for a wrong email/password; otherwise the account, whose profile is null until onboarding is done. */
+export async function signInWithPassword(email: string, password: string): Promise<{ profile: Profile | null } | null> {
   await delay();
-  const ok = email.trim().toLowerCase() === DEMO.existingEmail && password === DEMO.password;
-  return ok ? DEMO.existingProfile : null;
+  const account = accounts()[key(email)];
+  return account && account.password === password ? { profile: account.profile } : null;
 }
 
-export async function createAccount(_email: string, _password: string): Promise<void> {
+export async function createAccount(email: string, password: string): Promise<void> {
   await delay(800);
+  saveAccount(email, { password, profile: null });
 }
 
-export async function sendPasswordReset(_email: string): Promise<void> {
-  await delay();
+/** Keeps the onboarding profile with the account, so the next log-in skips onboarding. */
+export function saveAccountProfile(email: string, profile: Profile) {
+  if (accounts()[key(email)]) saveAccount(email, { profile });
 }
 
-export async function sendOtp(_phone: string): Promise<void> {
+/** "Emails" a reset link; returns its token so the demo can show the link (there is no real inbox). */
+export async function sendPasswordReset(email: string): Promise<string> {
   await delay();
+  const token = Math.random().toString(36).slice(2, 10);
+  localStorage.setItem(RESETS_KEY, JSON.stringify({ ...readJson<string>(RESETS_KEY), [key(email)]: token }));
+  return token;
+}
+
+/** Whether a reset link can still be used: only the latest one sent to that email, and only once. */
+export function isResetLinkValid(email: string, token: string) {
+  return !!token && readJson<string>(RESETS_KEY)[key(email)] === token;
+}
+
+/** "expired" when the token isn't the latest one sent to that email (it's single-use). */
+export async function resetPassword(email: string, token: string, password: string): Promise<"ok" | "expired"> {
+  await delay(800);
+  const resets = readJson<string>(RESETS_KEY);
+  if (!token || resets[key(email)] !== token) return "expired";
+  delete resets[key(email)];
+  localStorage.setItem(RESETS_KEY, JSON.stringify(resets));
+  saveAccount(email, { password });
+  return "ok";
+}
+
+/** "Texts" a code; returns it so the demo can show the SMS (there is no real phone). */
+export async function sendOtp(_phone: string): Promise<string> {
+  await delay();
+  return DEMO.otpCode;
 }
 
 export async function verifyOtp(_phone: string, code: string): Promise<boolean> {

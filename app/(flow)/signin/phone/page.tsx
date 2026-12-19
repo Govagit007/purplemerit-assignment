@@ -7,8 +7,10 @@ import { AuthIntro, MethodSwitch, NETWORK_ERROR, StepBody } from "@/components/a
 import { Button } from "@/components/ui/button";
 import { FieldMessage, Input } from "@/components/ui/input";
 import { updateFlow, useFlow } from "@/lib/flow-store";
+import { useToast } from "@/components/dashboard/toast";
 import { sendOtp } from "@/lib/mock-api";
 import { formatPhone, isValidPhone, parsePhoneInput } from "@/lib/validation";
+import { useClearWhenLeft } from "@/lib/use-clear-when-left";
 
 export default function PhoneStep() {
   const flow = useFlow();
@@ -20,6 +22,8 @@ function PhoneForm({ initialPhone }: { initialPhone: string }) {
   const [digits, setDigits] = useState(initialPhone);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  useClearWhenLeft(setPending, false);
+  const toast = useToast();
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -30,9 +34,10 @@ function PhoneForm({ initialPhone }: { initialPhone: string }) {
     }
     setPending(true);
     try {
-      await sendOtp(digits);
+      const code = await sendOtp(digits);
       updateFlow({ phone: digits });
       router.push("/signin/verify");
+      toast(`Demo SMS · your Creators.app code is ${code}`, undefined, "info");
     } catch {
       setError(NETWORK_ERROR);
       setPending(false);

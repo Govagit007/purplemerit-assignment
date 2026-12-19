@@ -7,9 +7,11 @@ import { Button } from "@/components/ui/button";
 import { FieldMessage } from "@/components/ui/input";
 import { OtpInput } from "@/components/ui/otp-input";
 import { updateFlow, useGuardedFlow } from "@/lib/flow-store";
+import { useToast } from "@/components/dashboard/toast";
 import { sendOtp, verifyOtp } from "@/lib/mock-api";
 import { useCountdown } from "@/lib/use-countdown";
 import { OTP_LENGTH, formatPhone } from "@/lib/validation";
+import { useClearWhenLeft } from "@/lib/use-clear-when-left";
 
 const RESEND_SECONDS = 30;
 
@@ -25,6 +27,9 @@ function VerifyForm({ phone }: { phone: string }) {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const [resending, setResending] = useState(false);
+  useClearWhenLeft(setPending, false);
+  useClearWhenLeft(setResending, false);
+  const toast = useToast();
   const { remaining, restart } = useCountdown(RESEND_SECONDS);
 
   async function onSubmit(e: FormEvent) {
@@ -47,7 +52,8 @@ function VerifyForm({ phone }: { phone: string }) {
   async function onResend() {
     setResending(true);
     try {
-      await sendOtp(phone);
+      const sent = await sendOtp(phone);
+      toast(`Demo SMS · your new code is ${sent}`, undefined, "info");
       setCode("");
       setError(null);
       restart();

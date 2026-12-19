@@ -32,8 +32,8 @@ export function BookingsIntro() {
       </section>
 
       <section className="mt-5 overflow-hidden rounded-[20px] border border-hairline bg-white leading-[normal]">
-        <div className="flex flex-wrap items-center gap-2.5 border-b border-hairline px-7 py-[18px]">
-          <p className="flex-1 text-xs font-semibold tracking-[1.6px] text-body uppercase">Get started · 1 step + 1 optional</p>
+        <div className="flex flex-wrap items-center gap-2.5 border-b border-hairline px-7 py-[18px] max-sm:gap-y-2 max-sm:px-5">
+          <p className="flex-1 text-xs font-semibold tracking-[1.6px] text-body uppercase max-sm:basis-full max-sm:tracking-[1.2px]">Get started · 1 step + 1 optional</p>
           <span aria-hidden className="flex gap-1">
             <span className="h-1 w-7 rounded-[2px] bg-hairline" />
             <span className="h-1 w-7 rounded-[2px] bg-hairline" />
@@ -41,7 +41,7 @@ export function BookingsIntro() {
           <p className="text-xs font-medium text-body">0 of 2 done</p>
         </div>
         <ol className="grid grid-cols-1 md:grid-cols-2">
-          <li className="flex flex-col items-start gap-2.5 px-7 pt-6 pb-7 md:border-r md:border-hairline">
+          <li className="flex flex-col items-start gap-2.5 px-7 pt-6 pb-7 max-sm:px-5 md:border-r md:border-hairline">
             <StepNumber n={1} />
             <h3 className="text-[17px] font-semibold text-ink-900">Set your hours &amp; prices</h3>
             <p className="text-sm leading-[21px] text-body">
@@ -55,7 +55,7 @@ export function BookingsIntro() {
               Set hours &amp; prices
             </Link>
           </li>
-          <li className="flex flex-col items-start gap-2.5 border-t border-hairline px-7 pt-6 pb-7 md:border-t-0">
+          <li className="flex flex-col items-start gap-2.5 border-t border-hairline px-7 pt-6 pb-7 max-sm:px-5 md:border-t-0">
             <StepNumber n={2} />
             <h3 className="flex flex-wrap items-center gap-2 text-[17px] font-semibold text-ink-900">
               Let AI take brand calls

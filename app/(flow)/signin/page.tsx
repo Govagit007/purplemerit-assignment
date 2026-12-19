@@ -9,6 +9,7 @@ import { FieldMessage, Input } from "@/components/ui/input";
 import { updateFlow, useFlow } from "@/lib/flow-store";
 import { lookupAccount, signInWithProvider } from "@/lib/mock-api";
 import { isValidEmail } from "@/lib/validation";
+import { useClearWhenLeft } from "@/lib/use-clear-when-left";
 
 export default function EmailStep() {
   const flow = useFlow();
@@ -21,6 +22,7 @@ function EmailForm({ initialEmail }: { initialEmail: string }) {
   const [email, setEmail] = useState(initialEmail);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState<"email" | "google" | "apple" | null>(null);
+  useClearWhenLeft(setPending, null);
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();

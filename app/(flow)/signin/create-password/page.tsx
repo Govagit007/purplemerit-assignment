@@ -8,6 +8,7 @@ import { FieldMessage, PasswordInput } from "@/components/ui/input";
 import { updateFlow, useGuardedFlow } from "@/lib/flow-store";
 import { createAccount } from "@/lib/mock-api";
 import { isStrongPassword } from "@/lib/validation";
+import { useClearWhenLeft } from "@/lib/use-clear-when-left";
 
 export default function CreatePasswordStep() {
   const flow = useGuardedFlow((s) => !!s.email);
@@ -17,6 +18,7 @@ export default function CreatePasswordStep() {
   const [touched, setTouched] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  useClearWhenLeft(setPending, false);
 
   if (!flow?.email) return null;
   const email = flow.email;

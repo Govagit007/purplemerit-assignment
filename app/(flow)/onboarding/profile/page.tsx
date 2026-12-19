@@ -9,13 +9,14 @@ import { NETWORK_ERROR } from "@/components/auth/parts";
 import { Button } from "@/components/ui/button";
 import { FieldMessage, Input } from "@/components/ui/input";
 import { updateFlow, useGuardedFlow, type Profile } from "@/lib/flow-store";
-import { checkUsername } from "@/lib/mock-api";
+import { checkUsername, saveAccountProfile } from "@/lib/mock-api";
 import { isValidUsername, normalizeUsername, validateAvatarFile } from "@/lib/validation";
+import { useClearWhenLeft } from "@/lib/use-clear-when-left";
 
 export default function ProfileStep() {
   const flow = useGuardedFlow((s) => !!s.signedIn);
   if (!flow) return null;
-  return <ProfileForm initial={flow.profile} />;
+  return <ProfileForm initial={flow.profile} email={flow.email} />;
 }
 
 type UsernameError = { message: string; suggestions: string[] };
@@ -23,7 +24,7 @@ type UsernameError = { message: string; suggestions: string[] };
 const TAKEN = "This username is already taken.";
 const PHOTO_REQUIRED = "A profile photo is required";
 
-function ProfileForm({ initial }: { initial?: Profile }) {
+function ProfileForm({ initial, email }: { initial?: Profile; email?: string }) {
   const router = useRouter();
   const [firstName, setFirstName] = useState(initial?.firstName ?? "");
   const [lastName, setLastName] = useState(initial?.lastName ?? "");
@@ -35,6 +36,7 @@ function ProfileForm({ initial }: { initial?: Profile }) {
   const [pickedSrc, setPickedSrc] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
+  useClearWhenLeft(setPending, false);
   // Availability answers arrive after a delay; drop any that are for a username no longer in the field.
   const latestUsername = useRef(username);
 
@@ -88,7 +90,9 @@ function ProfileForm({ initial }: { initial?: Profile }) {
         setPending(false);
         return;
       }
-      updateFlow({ profile: { firstName: firstName.trim(), lastName: lastName.trim(), username, avatarUrl } });
+      const profile = { firstName: firstName.trim(), lastName: lastName.trim(), username, avatarUrl };
+      updateFlow({ profile });
+      if (email) saveAccountProfile(email, profile);
       router.push("/onboarding/website");
     } catch {
       setFormError(NETWORK_ERROR);
