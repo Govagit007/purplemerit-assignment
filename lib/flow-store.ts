@@ -7,7 +7,10 @@ import type { SiteTheme } from "@/components/website/theme";
 
 // Data the sign-in / onboarding steps hand to each other.
 export type Profile = { firstName: string; lastName: string; username: string; avatarUrl: string };
-export type FlowState = { email?: string; phone?: string; signedIn?: boolean; profile?: Profile; site?: SiteTheme };
+export type FlowState = { email?: string; phone?: string; signedIn?: boolean; profile?: Profile; site?: SiteTheme;
+  /** Where the dashboard sends you once signed out (log out → /signin, switch account → /signin/password). */
+  signedOutTo?: string;
+};
 
 const store = createSessionStore<FlowState>("creators-flow", () => ({}));
 

@@ -92,7 +92,7 @@ export function CallDrawer({ call, now, timezone, onClose, onAccept, onDecline, 
           </dl>
 
           {isRequest(call) && (
-            <footer className="flex items-center justify-end gap-2.5 border-t border-hairline pt-4">
+            <footer className="flex items-center justify-end gap-2.5 border-t border-hairline pt-4 max-sm:grid max-sm:grid-cols-2">
               <Btn tone="danger-outline" size="head" className="h-[42px]" disabled={busy} onClick={() => onDecline(call)}>
                 Decline
               </Btn>

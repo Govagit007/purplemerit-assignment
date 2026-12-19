@@ -92,7 +92,7 @@ export function CallNotification({ call, now }: { call: Call | undefined; now: n
     <div
       key={key}
       role="status"
-      className="fixed top-6 right-6 z-40 flex w-[calc(100vw-3rem)] max-w-[360px] animate-notify-in flex-col gap-3 rounded-2xl border border-hairline bg-white p-4 font-auth leading-[normal] shadow-[0_12px_32px_rgb(0_0_0/0.18)]"
+      className="fixed top-6 right-6 z-40 flex w-[calc(100vw-3rem)] max-w-[360px] max-lg:top-[68px] max-sm:right-4 max-sm:w-[calc(100vw-2rem)] animate-notify-in flex-col gap-3 rounded-2xl border border-hairline bg-white p-4 font-auth leading-[normal] shadow-[0_12px_32px_rgb(0_0_0/0.18)]"
     >
       <div className="flex gap-3">
         <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-full bg-surface text-[15px] font-semibold text-heading">

@@ -39,6 +39,11 @@ function saveAccount(email: string, patch: Partial<Account>) {
   localStorage.setItem(ACCOUNTS_KEY, JSON.stringify({ ...all, [key(email)]: { ...current, ...patch } }));
 }
 
+/** Accounts that finished onboarding in this browser (the demo one included), for the account switcher. */
+export function rememberedAccounts(): { email: string; profile: Profile }[] {
+  return Object.entries(accounts()).flatMap(([email, a]) => (a.profile ? [{ email, profile: a.profile }] : []));
+}
+
 /** True for the seeded demo account, whose password the sign-in screen shows as a hint. */
 export const isDemoAccount = (email: string) => key(email) === DEMO.existingEmail;
 

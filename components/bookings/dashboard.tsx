@@ -289,11 +289,16 @@ function RequestCard({
               @{req.caller.handle}
               {req.caller.history && ` · ${req.caller.history}`}
             </p>
+            {/* Phones: the deadline sits under the handle, so the header keeps just the name and price. */}
+            <Chip tone="warn" className="mt-2 sm:hidden">
+              <ClockIcon className="size-[11px]" />
+              Respond in {fmtRespondIn(req.respondBy - now)}
+            </Chip>
           </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1.5">
           <span className="text-[15px] leading-5 font-semibold text-ink-900 tabular-nums">{rupees(req.price)}</span>
-          <Chip tone="warn">
+          <Chip tone="warn" className="max-sm:hidden">
             <ClockIcon className="size-[11px]" />
             Respond in {fmtRespondIn(req.respondBy - now)}
           </Chip>
@@ -311,7 +316,7 @@ function RequestCard({
           </p>
         )}
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 max-sm:flex-col max-sm:items-stretch max-sm:gap-3">
         <button
           type="button"
           onClick={onDetails}
@@ -319,11 +324,11 @@ function RequestCard({
         >
           View details <ChevronRightIcon className="size-3" />
         </button>
-        <div className="flex items-center gap-2.5">
-          <Btn tone="outline" size="row" className="h-[35px]" disabled={busy} onClick={onDecline}>
+        <div className="flex items-center gap-2.5 max-sm:grid max-sm:grid-cols-2">
+          <Btn tone="outline" size="row" className="h-[35px] max-sm:h-[44px]" disabled={busy} onClick={onDecline}>
             Decline
           </Btn>
-          <Btn size="row" className="h-[33px]" loading={busy} onClick={onAccept}>
+          <Btn size="row" className="h-[33px] max-sm:h-[42px]" loading={busy} onClick={onAccept}>
             Accept
           </Btn>
         </div>
@@ -369,7 +374,10 @@ function UpcomingRow({
         <p className="mt-1 flex items-center gap-2 text-[13px] text-body max-sm:items-start">
           <ModeIcon mode={call.mode} className="size-[13px] shrink-0 max-sm:mt-0.5" />
           <span className="sm:truncate">
-            {fmtCallTimes(call)} · {modeLabel(call.mode)} · {call.minutes} min · {rupees(call.price)}
+            {fmtCallTimes(call)}
+            <span className="max-sm:hidden"> · </span>
+            <br className="sm:hidden" />
+            {modeLabel(call.mode)} · {call.minutes} min · {rupees(call.price)}
           </span>
         </p>
       </div>

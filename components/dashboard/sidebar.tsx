@@ -1,11 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
 import { updateFlow, type FlowState } from "@/lib/flow-store";
 import { useDismiss } from "@/lib/use-dismiss";
+import { rememberedAccounts } from "@/lib/mock-api";
+import { ArrowLeftIcon, CalendarIcon, CheckIcon, GlobeIcon, PlusIcon, WalletIcon } from "@/components/ui/icons";
 import { GuardedLink } from "./guarded-link";
 import { NAV } from "./nav";
 
@@ -15,9 +17,14 @@ export function initials(first: string, last: string) {
 
 const focusRing = "outline-none focus-visible:ring-2 focus-visible:ring-ink-900/60";
 
-function Avatar({ text }: { text: string }) {
+function Avatar({ text, small }: { text: string; small?: boolean }) {
   return (
-    <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-[#2b2b2b] font-manrope text-xs font-semibold tracking-[0.01em] text-white">
+    <span
+      className={cn(
+        "flex shrink-0 items-center justify-center rounded-full bg-[#2b2b2b] font-manrope font-semibold tracking-[0.01em] text-white",
+        small ? "size-6 text-[9px]" : "size-8 text-xs",
+      )}
+    >
       {text}
     </span>
   );
@@ -98,7 +105,7 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
         ))}
       </div>
 
-      <AccountMenu email={flow.email}>
+      <AccountMenu email={flow.email} name={`${firstName} ${lastName}`} contact={contact} avatar={avatar} username={username} onNavigate={onNavigate}>
         <Avatar text={avatar} />
         <span className="min-w-0 flex-1 text-left font-manrope leading-[normal]">
           <span className="block h-6 truncate text-sm font-semibold text-heading">
@@ -115,9 +122,25 @@ export function Sidebar({ flow, onNavigate }: { flow: Required<Pick<FlowState, "
   );
 }
 
-/** The account card opens a small menu above it; Log out keeps the email, so signing back in starts at the password. */
-function AccountMenu({ email, children }: { email?: string; children: React.ReactNode }) {
-  const router = useRouter();
+const menuItem =
+  "flex h-9 w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] font-medium text-heading transition-colors outline-none hover:bg-surface focus-visible:bg-surface";
+const MenuRule = () => <span role="separator" className="my-1 block h-px bg-hairline" />;
+
+type AccountMenuProps = {
+  email?: string;
+  name: string;
+  contact: string;
+  avatar: string;
+  username: string;
+  onNavigate?: () => void;
+  children: React.ReactNode;
+};
+
+/**
+ * The account card opens a menu above it: shortcuts, switching between the accounts saved in this browser,
+ * adding another, and logging out. Switching and logging out keep the email, so sign-in resumes at the password.
+ */
+function AccountMenu({ email, name, contact, avatar, username, onNavigate, children }: AccountMenuProps) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
@@ -125,10 +148,27 @@ function AccountMenu({ email, children }: { email?: string; children: React.Reac
     setOpen(false);
     button.current?.focus();
   });
+  // React's autoFocus skips links, so put focus on the first item ourselves.
+  useEffect(() => {
+    if (open) root.current?.querySelector<HTMLElement>("[role=menuitem]")?.focus();
+  }, [open]);
+  const others = open ? rememberedAccounts().filter((a) => a.email !== email?.trim().toLowerCase()) : [];
 
-  function logOut() {
-    router.push("/signin");
-    updateFlow({ signedIn: false, profile: undefined, phone: undefined, email });
+  function signInAs(nextEmail: string | undefined, to: string) {
+    setOpen(false);
+    onNavigate?.();
+    // The dashboard's sign-in guard does the navigation, so it can't race a router.push to a different page.
+    updateFlow({ signedIn: false, profile: undefined, phone: undefined, email: nextEmail, signedOutTo: to });
+  }
+
+  // Arrow keys move between items, as in a native menu (Tab still works too).
+  function onKeyDown(e: React.KeyboardEvent<HTMLDivElement>) {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Home" && e.key !== "End") return;
+    e.preventDefault();
+    const items = [...e.currentTarget.querySelectorAll<HTMLElement>("[role=menuitem]")];
+    const at = items.indexOf(document.activeElement as HTMLElement);
+    const next = e.key === "Home" ? 0 : e.key === "End" ? items.length - 1 : (at + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
+    items[next]?.focus();
   }
 
   return (
@@ -150,16 +190,66 @@ function AccountMenu({ email, children }: { email?: string; children: React.Reac
       {open && (
         <div
           role="menu"
-          className="absolute inset-x-0 bottom-full z-30 mb-1.5 origin-bottom animate-menu-in rounded-xl border border-hairline bg-white p-1.5 leading-[normal] shadow-[0_8px_24px_rgb(0_0_0/0.14)]"
+          aria-label="Account"
+          onKeyDown={onKeyDown}
+          className="absolute inset-x-0 bottom-full z-30 mb-1.5 max-h-[calc(100dvh-120px)] origin-bottom animate-menu-in overflow-y-auto rounded-xl border border-hairline bg-white p-1.5 leading-[normal] shadow-[0_8px_24px_rgb(0_0_0/0.14)]"
         >
-          <button
-            type="button"
+          <div className="flex items-center gap-2.5 px-2 pt-1.5 pb-2.5">
+            <Avatar text={avatar} />
+            <span className="min-w-0">
+              <span className="block truncate text-[13px] font-semibold text-ink-900">{name}</span>
+              <span className="block truncate text-[11px] text-hint">{contact}</span>
+            </span>
+          </div>
+          <MenuRule />
+
+          {/* Same-origin new tabs without noopener, so they inherit this tab's demo session (sessionStorage). */}
+          <a role="menuitem" href={`/${username}`} target="_blank" className={menuItem} onClick={() => setOpen(false)}>
+            <GlobeIcon className="size-4 text-body" /> View your website
+          </a>
+          <a role="menuitem" href={`/${username}/book`} target="_blank" className={menuItem} onClick={() => setOpen(false)}>
+            <CalendarIcon className="size-4 text-body" /> Your booking page
+          </a>
+          <GuardedLink
             role="menuitem"
-            autoFocus
-            onClick={logOut}
-            className="flex h-[35px] w-full items-center rounded-lg px-2.5 text-[13px] font-medium text-[#d94848] transition-colors outline-none hover:bg-surface focus-visible:bg-surface"
+            href="/wallet"
+            className={menuItem}
+            onClick={() => {
+              setOpen(false);
+              onNavigate?.();
+            }}
           >
-            Log out
+            <WalletIcon className="size-4 text-body" /> Wallet & payouts
+          </GuardedLink>
+          <MenuRule />
+
+          <p className="px-2.5 pt-1.5 pb-1 text-[11px] font-medium tracking-[0.4px] text-hint uppercase">Switch account</p>
+          <div className={cn(menuItem, "cursor-default hover:bg-transparent")} aria-current="true">
+            <Avatar text={avatar} small />
+            <span className="min-w-0 flex-1 truncate">{name}</span>
+            <CheckIcon className="size-3.5 text-ink-900" aria-label="Current account" />
+          </div>
+          {others.map((a) => (
+            <button key={a.email} type="button" role="menuitem" className={menuItem} onClick={() => signInAs(a.email, "/signin/password")}>
+              <Avatar text={initials(a.profile.firstName, a.profile.lastName)} small />
+              <span className="min-w-0 flex-1">
+                <span className="block truncate">
+                  {a.profile.firstName} {a.profile.lastName}
+                </span>
+                <span className="block truncate text-[11px] font-normal text-hint">{a.email}</span>
+              </span>
+            </button>
+          ))}
+          <button type="button" role="menuitem" className={menuItem} onClick={() => signInAs(undefined, "/signin")}>
+            <span className="flex size-6 items-center justify-center rounded-full border border-dashed border-field-hover text-body">
+              <PlusIcon className="size-3" />
+            </span>
+            Add another account
+          </button>
+          <MenuRule />
+
+          <button type="button" role="menuitem" className={cn(menuItem, "text-[#d94848]")} onClick={() => signInAs(email, "/signin")}>
+            <ArrowLeftIcon className="size-4" /> Log out
           </button>
         </div>
       )}

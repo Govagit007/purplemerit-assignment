@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
-import { useGuardedFlow } from "@/lib/flow-store";
+import { useFlow, useGuardedFlow } from "@/lib/flow-store";
 import { useBookings } from "@/lib/bookings-store";
 import { activeCalls } from "@/lib/bookings";
 import { parseClockParam, setDemoTime, useNow } from "@/lib/demo-clock";
@@ -13,7 +13,7 @@ import { ToastProvider } from "./toast";
 import { CallNotification } from "./calls";
 
 export function DashboardShell({ children }: { children: ReactNode }) {
-  const flow = useGuardedFlow((s) => !!s.signedIn && !!s.profile);
+  const flow = useGuardedFlow((s) => !!s.signedIn && !!s.profile, useFlow()?.signedOutTo ?? "/signin");
   const bookings = useBookings();
   const pathname = usePathname();
   const now = useNow();
